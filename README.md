@@ -2,6 +2,18 @@
 
 HTML Fieldnotes is a starter repository for teams that want to publish standalone HTML pages and share them as public links. Fork it into your organization’s GitHub account and manage your content and GitHub Pages settings there. [Open the upstream demo gallery](https://snirye.github.io/html-pages-template/).
 
+## Set up with an agent
+
+Copy this into any agent that can access GitHub. No plugin installation is required for this entry point.
+
+```text
+Read https://github.com/snirye/html-pages-template/blob/main/plugins/html-fieldnotes/skills/setup-html-fieldnotes/SKILL.md and use it to set up my own HTML Fieldnotes site. Ask me for the GitHub owner, repository name, and site title before creating anything.
+```
+
+The agent needs authenticated access to GitHub for fork creation, writing to the fork, and enabling Pages. If it cannot complete any step, it should tell you what is left to do, rather than claiming the site is live.
+
+If you already have the plugin installed, use [`setup-html-fieldnotes`](plugins/html-fieldnotes/skills/setup-html-fieldnotes/SKILL.md) from any workspace (`/html-fieldnotes:setup-html-fieldnotes` in Claude Code, or select it from `/skills` in Codex). Use `publish-html-pages` for later updates.
+
 ## Site layout
 
 GitHub Pages serves the repository root. Jekyll builds the root `index.html` as an expandable folder browser. Each topic folder containing an HTML page appears automatically, and each page has its own URL. Ordinary HTML files are published as-is.
@@ -12,9 +24,9 @@ GitHub Pages serves the repository root. Jekyll builds the root `index.html` as 
 | `demos/` | [Focus Room](https://snirye.github.io/html-pages-template/demos/focus-room/), an interactive focus timer in Website Demos |
 | `assets/` | Shared site styles |
 
-## Set up GitHub Pages
+## Set up GitHub Pages manually
 
-1. Fork this repository into your organization or personal account.
+1. Fork this repository into your organization or personal account. Choose the repository name when creating the fork. Set `fieldnotes.title` and optionally `fieldnotes.description` in `_config.yml`.
 2. In your fork, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
 3. Choose `main` and `/ (root)`, then click **Save**. After deployment, click **Visit site** to get your fork’s URL.
 
@@ -27,7 +39,7 @@ If your fork publishes from `/docs`, switch its source to `/ (root)` after pulli
 
 ## Install the publishing plugin
 
-The plugin includes the [`publish-html-pages` skill](plugins/html-fieldnotes/skills/publish-html-pages/SKILL.md). Install it from the upstream marketplace, then use it from your fork’s checkout.
+The plugin includes the [`publish-html-pages` skill](plugins/html-fieldnotes/skills/publish-html-pages/SKILL.md). Install it from the upstream marketplace. You can run it from any workspace, including an unrelated repository. That workspace provides the source material; name your HTML Fieldnotes fork separately as the publishing destination. You do not need to clone it first.
 
 ### Claude Code
 
@@ -36,7 +48,7 @@ claude plugin marketplace add snirye/html-pages-template
 claude plugin install html-fieldnotes@fieldnotes
 ```
 
-Start Claude Code in your fork and run `/html-fieldnotes:publish-html-pages`. [Claude Code plugin documentation](https://code.claude.com/docs/en/discover-plugins).
+Start Claude Code in your source workspace and run `/html-fieldnotes:publish-html-pages`. [Claude Code plugin documentation](https://code.claude.com/docs/en/discover-plugins).
 
 ### Codex
 
@@ -45,4 +57,6 @@ codex plugin marketplace add snirye/html-pages-template
 codex plugin add html-fieldnotes@fieldnotes
 ```
 
-Start Codex in your fork and select `publish-html-pages` from `/skills`. [Codex plugin documentation](https://developers.openai.com/plugins/build/plugins).
+Start Codex in your source workspace and select `publish-html-pages` from `/skills`. [Codex plugin documentation](https://developers.openai.com/plugins/build/plugins).
+
+For example, from an application repository: “Create a public HTML overview of this project and publish it under `design-docs/project-overview/` in `YOUR-ORG/YOUR-PAGES-FORK`.” The skill checks the separate destination, leaves the source repo unchanged, and verifies the page after deployment.
