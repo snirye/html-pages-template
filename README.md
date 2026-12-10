@@ -12,9 +12,13 @@ GitHub Pages serves the repository root. Jekyll builds the root `index.html` as 
 | `demos/` | [Focus Room](https://snirye.github.io/html-pages-template/demos/focus-room/), an interactive focus timer in Website Demos |
 | `assets/` | Shared site styles |
 
-## Set up GitHub Pages
+## Set up with an agent
 
-1. Fork this repository into your organization or personal account.
+Install the plugin below, then run [`setup-html-fieldnotes`](plugins/html-fieldnotes/skills/setup-html-fieldnotes/SKILL.md) from any workspace (`/html-fieldnotes:setup-html-fieldnotes` in Claude Code, or select it from `/skills` in Codex). Give it the GitHub owner, the new repository name, and the public site title. It can create the named fork, apply your branding in `_config.yml`, and enable and verify GitHub Pages. The site description is optional. No manual clone or URL edit is required. Use `publish-html-pages` for later updates.
+
+## Set up GitHub Pages manually
+
+1. Fork this repository into your organization or personal account. Choose the repository name when creating the fork. Set `fieldnotes.title` and optionally `fieldnotes.description` in `_config.yml`.
 2. In your fork, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
 3. Choose `main` and `/ (root)`, then click **Save**. After deployment, click **Visit site** to get your fork’s URL.
 
