@@ -27,7 +27,7 @@ If your fork publishes from `/docs`, switch its source to `/ (root)` after pulli
 
 ## Install the publishing plugin
 
-The plugin includes the [`publish-html-pages` skill](plugins/html-fieldnotes/skills/publish-html-pages/SKILL.md). Install it from the upstream marketplace, then use it from your fork’s checkout.
+The plugin includes the [`publish-html-pages` skill](plugins/html-fieldnotes/skills/publish-html-pages/SKILL.md). Install it from the upstream marketplace. You can run it from any workspace, including an unrelated repository. That workspace provides the source material; name your HTML Fieldnotes fork separately as the publishing destination. You do not need to clone it first.
 
 ### Claude Code
 
@@ -36,7 +36,7 @@ claude plugin marketplace add snirye/html-pages-template
 claude plugin install html-fieldnotes@fieldnotes
 ```
 
-Start Claude Code in your fork and run `/html-fieldnotes:publish-html-pages`. [Claude Code plugin documentation](https://code.claude.com/docs/en/discover-plugins).
+Start Claude Code in your source workspace and run `/html-fieldnotes:publish-html-pages`. [Claude Code plugin documentation](https://code.claude.com/docs/en/discover-plugins).
 
 ### Codex
 
@@ -45,4 +45,6 @@ codex plugin marketplace add snirye/html-pages-template
 codex plugin add html-fieldnotes@fieldnotes
 ```
 
-Start Codex in your fork and select `publish-html-pages` from `/skills`. [Codex plugin documentation](https://developers.openai.com/plugins/build/plugins).
+Start Codex in your source workspace and select `publish-html-pages` from `/skills`. [Codex plugin documentation](https://developers.openai.com/plugins/build/plugins).
+
+For example, from an application repository: “Create a public HTML overview of this project and publish it under `design-docs/project-overview/` in `YOUR-ORG/YOUR-PAGES-FORK`.” The skill checks the separate destination, leaves the source repo unchanged, and verifies the page after deployment.
